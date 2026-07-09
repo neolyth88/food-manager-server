@@ -90,6 +90,239 @@ namespace FoodManager.Server.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("FoodManager.Server.Models.Dish", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("ImageId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsCookable")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsOrderable")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Dishes", (string)null);
+                });
+
+            modelBuilder.Entity("FoodManager.Server.Models.DishAllergens", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Celery")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Eggs")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Fish")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("FoodId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Gluten")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Lupin")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Milk")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Molluscs")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Mustard")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Peanuts")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Sesame")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Shellfish")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Soy")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Sulfites")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("TreeNuts")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Wheat")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FoodId")
+                        .IsUnique();
+
+                    b.ToTable("DishAllergens", (string)null);
+                });
+
+            modelBuilder.Entity("FoodManager.Server.Models.DishDietaryRestrictions", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("FoodId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Halal")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Kosher")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Pescatarian")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Vegan")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Vegetarian")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FoodId")
+                        .IsUnique();
+
+                    b.ToTable("DishDietaryRestrictions", (string)null);
+                });
+
+            modelBuilder.Entity("FoodManager.Server.Models.DishDiets", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("DiabeticFriendly")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("FoodId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Keto")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("LowGi")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Mediterranean")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Paleo")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FoodId")
+                        .IsUnique();
+
+                    b.ToTable("DishDiets", (string)null);
+                });
+
+            modelBuilder.Entity("FoodManager.Server.Models.DishFeatures", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("FoodId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("HighFiber")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("HighProtein")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("HighSodium")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("HighSugar")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("LowCalorie")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("LowCarb")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("LowFat")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Spicy")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("VerySpicy")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FoodId")
+                        .IsUnique();
+
+                    b.ToTable("DishFeatures", (string)null);
+                });
+
+            modelBuilder.Entity("FoodManager.Server.Models.DishIntolerances", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("FoodId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Fructose")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Gluten")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Histamine")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Lactose")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FoodId")
+                        .IsUnique();
+
+                    b.ToTable("DishIntolerances", (string)null);
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
                 {
                     b.Property<string>("Id")
@@ -216,6 +449,74 @@ namespace FoodManager.Server.Migrations
                     b.HasKey("UserId", "LoginProvider", "Name");
 
                     b.ToTable("AspNetUserTokens", (string)null);
+                });
+
+            modelBuilder.Entity("FoodManager.Server.Models.Dish", b =>
+                {
+                    b.Navigation("Allergens");
+
+                    b.Navigation("DietaryRestrictions");
+
+                    b.Navigation("Diets");
+
+                    b.Navigation("Features");
+
+                    b.Navigation("Intolerances");
+                });
+
+            modelBuilder.Entity("FoodManager.Server.Models.DishAllergens", b =>
+                {
+                    b.HasOne("FoodManager.Server.Models.Dish", "Dish")
+                        .WithOne("Allergens")
+                        .HasForeignKey("FoodManager.Server.Models.DishAllergens", "FoodId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Dish");
+                });
+
+            modelBuilder.Entity("FoodManager.Server.Models.DishDietaryRestrictions", b =>
+                {
+                    b.HasOne("FoodManager.Server.Models.Dish", "Dish")
+                        .WithOne("DietaryRestrictions")
+                        .HasForeignKey("FoodManager.Server.Models.DishDietaryRestrictions", "FoodId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Dish");
+                });
+
+            modelBuilder.Entity("FoodManager.Server.Models.DishDiets", b =>
+                {
+                    b.HasOne("FoodManager.Server.Models.Dish", "Dish")
+                        .WithOne("Diets")
+                        .HasForeignKey("FoodManager.Server.Models.DishDiets", "FoodId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Dish");
+                });
+
+            modelBuilder.Entity("FoodManager.Server.Models.DishFeatures", b =>
+                {
+                    b.HasOne("FoodManager.Server.Models.Dish", "Dish")
+                        .WithOne("Features")
+                        .HasForeignKey("FoodManager.Server.Models.DishFeatures", "FoodId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Dish");
+                });
+
+            modelBuilder.Entity("FoodManager.Server.Models.DishIntolerances", b =>
+                {
+                    b.HasOne("FoodManager.Server.Models.Dish", "Dish")
+                        .WithOne("Intolerances")
+                        .HasForeignKey("FoodManager.Server.Models.DishIntolerances", "FoodId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Dish");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
